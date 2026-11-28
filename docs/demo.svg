@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="590" viewBox="0 0 760 590" role="img" aria-labelledby="title desc">
+<title id="title">csv-toolkit: filter, sort and convert a CSV</title>
+<desc id="desc">Actual CLI output: filtering adults from a sample CSV, sorting by age as numbers and converting to JSON.</desc>
+<rect width="760" height="590" rx="16" fill="#0f172a"/>
+<text x="28" y="36" fill="#94a3b8" font-family="sans-serif" font-size="16">CSV-TOOLKIT: FILTER, SORT AND CONVERT A CSV</text>
+<path d="M28 53 H732" stroke="#334155"/>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
+<text x="28" y="80" fill="#7dd3fc">$ csv-toolkit filter -i users.csv -o adults.csv --condition "age &gt;= 18"</text>
+<text x="28" y="103" fill="#86efac">✅ Filtered: 3 rows match -&gt; adults.csv</text>
+<text x="28" y="126" fill="#e2e8f0"></text>
+<text x="28" y="149" fill="#7dd3fc">$ csv-toolkit sort -i adults.csv -o by_age.csv --by age --numeric --descending</text>
+<text x="28" y="172" fill="#86efac">✅ Sorted by age (numeric) -&gt; by_age.csv</text>
+<text x="28" y="195" fill="#e2e8f0"></text>
+<text x="28" y="218" fill="#7dd3fc">$ cat by_age.csv</text>
+<text x="28" y="241" fill="#e2e8f0">name,age,city</text>
+<text x="28" y="264" fill="#e2e8f0">Eli,41,Austin</text>
+<text x="28" y="287" fill="#e2e8f0">Ana,34,Lisbon</text>
+<text x="28" y="310" fill="#e2e8f0">Chen,29,Taipei</text>
+<text x="28" y="333" fill="#e2e8f0"></text>
+<text x="28" y="356" fill="#7dd3fc">$ csv-toolkit convert -i by_age.csv -o by_age.json -f json</text>
+<text x="28" y="379" fill="#86efac">✅ Converted 3 rows to json -&gt; by_age.json</text>
+<text x="28" y="402" fill="#e2e8f0"></text>
+<text x="28" y="425" fill="#7dd3fc">$ head -6 by_age.json</text>
+<text x="28" y="448" fill="#e2e8f0">[</text>
+<text x="28" y="471" fill="#e2e8f0">  {</text>
+<text x="28" y="494" fill="#e2e8f0">    "name": "Eli",</text>
+<text x="28" y="517" fill="#e2e8f0">    "age": "41",</text>
+<text x="28" y="540" fill="#e2e8f0">    "city": "Austin"</text>
+<text x="28" y="563" fill="#e2e8f0">  },</text>
+</g>
+</svg>
