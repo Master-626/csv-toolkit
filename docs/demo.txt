@@ -1,0 +1,22 @@
+$ csv-toolkit filter -i users.csv -o adults.csv --condition "age >= 18"
+✅ Filtered: 3 rows match -> adults.csv
+
+$ csv-toolkit sort -i adults.csv -o by_age.csv --by age --numeric --descending
+✅ Sorted by age (numeric) -> by_age.csv
+
+$ cat by_age.csv
+name,age,city
+Eli,41,Austin
+Ana,34,Lisbon
+Chen,29,Taipei
+
+$ csv-toolkit convert -i by_age.csv -o by_age.json -f json
+✅ Converted 3 rows to json -> by_age.json
+
+$ head -6 by_age.json
+[
+  {
+    "name": "Eli",
+    "age": "41",
+    "city": "Austin"
+  },
