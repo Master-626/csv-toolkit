@@ -1,7 +1,44 @@
 # CSV Toolkit
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/Master-626/csv-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Master-626/csv-toolkit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+
+**Filter, sort, merge and split CSV files from the command line, and turn them into JSON, without opening a spreadsheet.**
+
+Every command reads your CSV and writes a **new** file, so your original data is never changed and nothing is overwritten. It is also a small Python library with the same operations.
+
+Say `users.csv` looks like this:
+
+```csv
+name,age,city
+Ana,34,Lisbon
+Ben,17,Oslo
+Chen,29,Taipei
+Dina,16,Cairo
+Eli,41,Austin
+```
+
+![Real output of csv-toolkit: filter rows with age >= 18, sort by age, and convert to JSON.](docs/demo.svg)
+
+<sub>Real output from that sample file, produced by [`docs/generate_demo.py`](docs/generate_demo.py).</sub>
+
+## Quick start
+
+Python 3.8+. Install from source (no PyPI release):
+
+```bash
+git clone https://github.com/Master-626/csv-toolkit.git
+cd csv-toolkit
+pip install .
+
+csv-toolkit filter  -i users.csv -o adults.csv --condition "age >= 18"
+csv-toolkit sort    -i adults.csv -o by_age.csv --by age --numeric --descending
+csv-toolkit convert -i by_age.csv -o by_age.json -f json
+csv-toolkit split   -i users.csv -o by_city/ --by city      # one file per city
+```
+
+`csv-toolkit --help` lists everything, including `merge` and `--deduplicate`.
 
 ## 简介
 
